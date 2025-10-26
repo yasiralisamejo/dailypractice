@@ -1,0 +1,224 @@
+/* Reset margins and paddings */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Body styling */
+body {
+  background-color: #e0f7fa;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: 100vh;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+/* Ground with Grass */
+.ground {
+  position: relative;
+  width: 100%;
+  height: 150px;
+  background-color: #76c893;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+}
+
+/* Grass */
+.grass {
+  width: 50px;
+  height: 50px;
+  background-color: #4caf50;
+  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+}
+
+/* Seed */
+.seed {
+  width: 30px;
+  height: 30px;
+  background-color: #8b4513;
+  border-radius: 50%;
+  position: absolute;
+  bottom: 150px;
+  animation: growSeed 3s forwards;
+}
+.service-container {
+  display: grid;
+  grid-template-columns: repeat(7, 50px);
+  gap: 20px;
+  align-items: center;
+}
+
+/* Boxes (Left and Right) */
+.box {
+  width: 40px;
+  height: 30px;
+  background-color: #d3d3d3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: float 2s infinite ease-in-out;
+}
+
+/* Left Boxes */
+.box-left {
+  background-color: #4caf50; /* Green Color */
+}
+
+/* Right Boxes */
+.box-right {
+  background-color: #2196f3; /* Blue Color */
+}
+
+/* Main Service Box */
+.service-box {
+  width: 40px;
+  height: 30px;
+  background-color: #ff5722; /* Orange */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 12px;
+  text-align: center;
+  animation: scaleUp 1.5s infinite ease-in-out;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Animation for Boxes */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Animation for the Main Service Box */
+@keyframes scaleUp {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+/* Tree Trunk */
+.tree {
+  position: absolute;
+  bottom: 150px;
+  left: 50%;
+  width: 10px;
+  height: 0;
+  background-color: #8b4513;
+  animation: growTree 4s forwards;
+  transform: translateX(-50%);
+}
+
+/* Branches */
+.branch {
+  width: 5px;
+  height: 0;
+  background-color: #8b4513;
+  position: absolute;
+  animation: growBranch 3s forwards;
+  transform-origin: left;
+}
+
+.branch-1 {
+  left: -30px;
+  bottom: 200px;
+  transform: rotate(-30deg);
+}
+
+.branch-2 {
+  left: 30px;
+  bottom: 150px;
+  transform: rotate(30deg);
+}
+
+/* Flowers */
+.flower {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  background-color: pink;
+  border-radius: 50%;
+  opacity: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.flower-1 {
+  top: 100px;
+  left: -50px;
+  animation: bloomFlower 5s 3s forwards;
+}
+
+.flower-2 {
+  top: 150px;
+  left: 50px;
+  animation: bloomFlower 5s 4s forwards;
+}
+
+/* Flower Images */
+.flower img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+
+/* Animations */
+
+/* Seed Growth */
+@keyframes growSeed {
+  0% {
+    width: 30px;
+    height: 30px;
+  }
+  100% {
+    width: 0;
+    height: 0;
+    opacity: 0;
+  }
+}
+
+/* Tree Growth */
+@keyframes growTree {
+  0% {
+    height: 0;
+  }
+  100% {
+    height: 250px;
+  }
+}
+
+/* Branch Growth */
+@keyframes growBranch {
+  0% {
+    height: 0;
+  }
+  100% {
+    height: 80px;
+  }
+}
+
+/* Flower Bloom */
+@keyframes bloomFlower {
+  0% {
+    opacity: 0;
+    transform: scale(0.1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html, body {
+    display: grid;
+    height: 100%;
+    place-items: center;
+    background: linear-gradient(360deg, #333, #fff);
+}
+
+.scene {
+    perspective: 1000px;
+}
+
+.wrapper {
+    height: 400px;
+    width: 320px;
+    position: relative;
+    transform-style: preserve-3d;
+    transform: rotateY(0deg); /* Adjust as needed for initial view */
+    transition: transform 1s;
+    perspective: 1000px;
+}
+
+.wrapper:hover {
+    transform: rotateY(180deg); 
+}
+
+.wrapper .card {
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    background: #fff;
+    border-radius: 10px;
+    padding: 5px;
+    backface-visibility: hidden;
+}
+
+.wrapper .card img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.wrapper .back-face {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    transform: rotateY(180deg);
+}
+
+.wrapper .back-face img {
+    height: 150px;
+    width: 150px;
+    border-radius: 50%;
+    padding: 5px;
+    background: linear-gradient(360deg, #333, #fff);
+}
+
+.wrapper .back-face .info {
+    text-align: center;
+}
+
+.back-face .info .tittle {
+    font-size: 30px;
+    font-weight: 500;
+}
+
+.back-face ul {
+    display: flex;
+    list-style: none;
+}
+
+.back-face ul li {
+    margin: 0 5px;
+}
+
+.back-face ul a {
+    display: block;
+    height: 40px;
+    width: 40px;
+    background: linear-gradient(360deg, #333, #fff);
+    text-align: center;
+    border: 2px solid ;
+    line-height: 38px;
+    border-radius: 50%;
+    color: #fff;
+    text-decoration: none;
+}
+
+.back-face ul a:hover {
+    background: none;
+    color: #333;
+    border-color: #333;
+}
